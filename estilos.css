@@ -1,0 +1,30 @@
+    h3{
+    color:rgb(87, 29, 141);
+        }
+
+       #menu-lateral {
+        position: fixed;
+        width: 250px;
+        height: 100%;
+        background: #debde9;
+        transition: left 0.3s ease;
+        font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 24px;
+       }
+       
+        .boton-inicio {
+            display: inline-block;
+            margin: 12px 0;
+            padding: 10px 20px;
+            background-color: #6d4a74;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+        .boton-inicio:hover {
+            transform: scale(1.05);
+        }

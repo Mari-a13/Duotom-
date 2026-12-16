@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesi&oacute;n | Duolingo Otom&iacute;</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <style>
+    :root {
+      --otomi-magenta: #e91e63;
+      --otomi-turquesa: #00acc1;
+      --otomi-verde: #43a047;
+      --otomi-amarillo: #ffb300;
+      --otomi-naranja: #fb8c00;
+    }
+
+    body {
+      /* Fondo crema con patrón floral estilo bordado otomí */
+      background-color: #c0a0d5;
+      background-image: 
+        radial-gradient(circle at 20px 20px, rgba(233, 30, 99, 0.12) 4px, transparent 5px),
+        radial-gradient(circle at 60px 60px, rgba(0, 172, 193, 0.12) 4px, transparent 5px),
+        radial-gradient(circle at 60px 20px, rgba(255, 179, 0, 0.15) 3px, transparent 4px),
+        radial-gradient(circle at 20px 60px, rgba(67, 160, 71, 0.12) 3px, transparent 4px);
+      background-size: 80px 80px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .login-wrapper {
+      background: #eeafdc;
+      border-radius: 28px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      max-width: 920px;
+      width: 100%;
+      border: 3px solid #e98fea;
+    }
+
+    /* Panel izquierdo con arte otomí */
+    .otomi-panel {
+      background: linear-gradient(160deg, #d0b3ef 0%, #f3bddc 100%);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-right: 3px dashed #c8aece;
+      position: relative;
+    }
+
+    .otomi-badge {
+      background-color: var(--otomi-magenta);
+      color: #ca82cb;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .form-panel {
+      padding: 2.8rem 2.5rem;
+    }
+
+    .form-control {
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e0e0e0;
+      background-color: #fafafa;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--otomi-turquesa);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 172, 193, 0.12);
+    }
+
+    .btn-otomi {
+      background: linear-gradient(90deg, var(--otomi-magenta) 0%, #d69abd 100%);
+      color: white;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 0.85rem;
+      border: none;
+      box-shadow: 0 4px 0 #9e83e2;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-otomi:hover {
+      background: linear-gradient(90deg, #7d6ea9 0%, var(--otomi-magenta) 100%);
+      color: white;
+    }
+
+    .btn-otomi:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #804384;
+    }
+
+    .color-bar {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, 
+        var(--otomi-magenta) 0%, 
+        var(--otomi-naranja) 25%, 
+        var(--otomi-amarillo) 50%, 
+        var(--otomi-verde) 75%, 
+        var(--otomi-turquesa) 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <!-- Franja superior multicolor -->
+    <div class="color-bar"></div>
+
+    <div class="row g-0">
+      <!-- Columna Izquierda: Imagen e Identidad Otomí -->
+      <div class="col-lg-5 otomi-panel">
+        <span class="otomi-badge">H&ntilde;&auml;h&ntilde;u &bull; Cultura Viva</span>
+        
+        <!-- Ilustración vectorial estilo Tenango / Otomí -->
+        <!-- Si prefieres usar tu propia imagen local, borra el <svg> y descomenta la línea de abajo: -->
+        <!-- <img src="img/otomi.png" alt="Arte Otomí" class="img-fluid rounded-4 mb-3" style="max-height: 230px;"> -->
+        
+        <svg viewBox="0 0 260 240" width="230" height="215" class="mb-3" xmlns="http://w3.org">
+          <!-- Círculo decorativo de fondo -->
+          <circle cx="130" cy="120" r="105" fill="#ffffff" stroke="#e6d8be" stroke-width="3" stroke-dasharray="6 4"/>
+          
+          <!-- Hojas verdes laterales -->
+          <path d="M55 150 Q35 120 65 100 Q75 130 55 150 Z" fill="#43a047"/>
+          <path d="M205 150 Q225 120 195 100 Q185 130 205 150 Z" fill="#43a047"/>
+          <path d="M75 185 Q45 175 60 150 Q85 160 75 185 Z" fill="#00acc1"/>
+          <path d="M185 185 Q215 175 200 150 Q175 160 185 185 Z" fill="#00acc1"/>
+
+          <!-- Flores estilo Tenango -->
+          <g transform="translate(65, 65)">
+            <circle cx="0" cy="-12" r="7" fill="#e91e63"/>
+            <circle cx="12" cy="0" r="7" fill="#fb8c00"/>
+            <circle cx="0" cy="12" r="7" fill="#e91e63"/>
+            <circle cx="-12" cy="0" r="7" fill="#fb8c00"/>
+            <circle cx="0" cy="0" r="6" fill="#ffb300"/>
+          </g>
+          <g transform="translate(195, 65)">
+            <circle cx="0" cy="-12" r="7" fill="#00acc1"/>
+            <circle cx="12" cy="0" r="7" fill="#43a047"/>
+            <circle cx="0" cy="12" r="7" fill="#00acc1"/>
+            <circle cx="-12" cy="0" r="7" fill="#43a047"/>
+            <circle cx="0" cy="0" r="6" fill="#ffb300"/>
+          </g>
+
+          <!-- Ave central estilo bordado otomí -->
+          <!-- Cola -->
+          <path d="M130 145 L105 195 L122 185 L130 202 L138 185 L155 195 Z" fill="#fb8c00"/>
+          <!-- Alas desplegadas -->
+          <path d="M125 110 Q75 75 65 115 Q95 125 120 128 Z" fill="#e91e63"/>
+          <path d="M135 110 Q185 75 195 115 Q165 125 140 128 Z" fill="#00acc1"/>
+          <!-- Detalles internos de alas -->
+          <circle cx="92" cy="107" r="5" fill="#ffb300"/>
+          <circle cx="168" cy="107" r="5" fill="#ffb300"/>
+          <!-- Cuerpo y cabeza del ave -->
+          <path d="M130 68 C142 68 146 82 140 96 C146 115 142 145 130 152 C118 145 114 115 120 96 C114 82 118 68 130 68 Z" fill="#43a047"/>
+          <!-- Cresta y pico -->
+          <path d="M126 68 L122 55 L130 63 L138 55 L134 68 Z" fill="#e91e63"/>
+          <polygon points="130,76 137,81 130,85" fill="#ffb300"/>
+          <!-- Ojo -->
+          <circle cx="127" cy="78" r="2.5" fill="#ffffff"/>
+          <!-- Corazón bordado en el pecho -->
+          <path d="M130 122 C125 115 118 120 130 132 C142 120 135 115 130 122 Z" fill="#ffb300"/>
+        </svg>
+
+        <h4 class="fw-bold text-dark mb-2">Aprende Otom&iacute;</h4>
+        <p class="text-muted small mb-0">
+          Descubre la riqueza de nuestra lengua y tradiciones a trav&eacute;s de lecciones interactivas.
+        </p>
+      </div>
+
+      <!-- Columna Derecha: Formulario de Inicio de Sesión -->
+      <div class="col-lg-7 form-panel">
+        <h3 class="fw-bold text-dark mb-1">Iniciar Sesi&oacute;n</h3>
+        <p class="text-muted small mb-4">Ingresa tu correo y contrase&ntilde;a para continuar</p>
+
+        <form id="loginForm" action="login.php" method="POST">
+          
+          <!-- Correo -->
+          <div class="mb-3">
+            <label for="form1Example13" class="form-label fw-semibold text-secondary small">Correo Electr&oacute;nico</label>
+            <input type="email" name="email" id="form1Example13" class="form-control" placeholder="usuario@correo.com" required />
+          </div>
+
+          <!-- Contraseña -->
+          <div class="mb-3">
+            <label for="form1Example23" class="form-label fw-semibold text-secondary small">Contrase&ntilde;a</label>
+            <input type="password" name="contrasena" id="form1Example23" class="form-control" placeholder="Escribe tu contrase&ntilde;a" required />
+          </div>
+
+          <!-- Checkbox Mostrar y Olvidaste contraseña -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="form1Example3" />
+              <label class="form-check-label small text-muted" for="form1Example3">Mostrar contrase&ntilde;a</label>
+            </div>
+            <a href="#!" class="small text-decoration-none fw-semibold" style="color: var(--otomi-turquesa);">
+              &iquest;Olvidaste tu contrase&ntilde;a?
+            </a>
+          </div>
+
+          <!-- Botón Submit -->
+          <button type="submit" class="btn btn-otomi w-100 mb-3">Entrar a mi cuenta</button>
+
+         
+
+          <!-- Botones sociales -->
+          <div class="row g-2">
+            <div class="col-6">
+              <a class="btn btn-outline-secondary w-100 rounded-3 fw-semibold py-2" href="resgistro.html" role="button">
+               
+                <i class="fab fa-facebook-f text-primary me-2"></i>Registrarse
+              </a>
+            </div>
+          
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script para mostrar/ocultar contraseña -->
+  <script>
+    document.getElementById('form1Example3').addEventListener('change', function() {
+      const passInput = document.getElementById('form1Example23');
+      passInput.type = this.checked ? 'text' : 'password';
+    });
+  </script>
+
+</body>
+</html>

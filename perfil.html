@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progreso de usuarios</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #ceb8fb;
+            color: #615a9f;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            color: #4e4b86;
+            text-align: center;
+        }
+
+        .boton-inicio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #7017af72;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .boton-inicio:hover {
+            background: #340e5b;
+        }
+
+        .boton-inicio:focus-visible {
+            outline: 3px solid #6e5dba;
+            outline-offset: 3px;
+        }
+
+        #contenedor {
+            width: min(100%, 720px);
+            margin: 0 auto;
+        }
+
+        .perfil-card {
+            padding: 28px;
+            background: #fad2fb;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(38, 52, 69, 0.08);
+        }
+
+        .foto-perfil-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .foto-perfil {
+            width: 112px;
+            height: 112px;
+            border: 4px solid #e6f4ff;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .perfil-card h2 {
+            margin: 0 0 18px;
+            color: #665fc1;
+            text-align: center;
+        }
+
+        .datos-perfil,
+        .detalles-progreso {
+            color: #526174;
+        }
+
+        .datos-perfil p,
+        .detalles-progreso p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .titulo-progreso {
+            margin: 28px 0 14px;
+            color: #263445;
+            font-size: 18px;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .estadistica {
+            display: flex;
+            min-height: 120px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px 10px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .estadistica--porcentaje {
+            background: #e6f4ff;
+            color: #c16eae;
+        }
+
+        .estadistica--experiencia {
+            background: #f0eaff;
+            color: #7041bd;
+        }
+
+        .estadistica--racha {
+            background: #fff0df;
+            color: #dc8dd7;
+        }
+
+        .estadistica-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .estadistica-valor {
+            font-size: 30px;
+            line-height: 1.1;
+            font-weight: bold;
+        }
+
+        .estadistica-detalle {
+            font-size: 13px;
+        }
+
+        .detalles-progreso {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #e5eaf0;
+        }
+
+        @media (max-width: 520px) {
+            .perfil-card {
+                padding: 20px 16px;
+            }
+
+            .estadisticas {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .estadistica {
+                min-height: 96px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a class="boton-inicio" href="index.html">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M12 3 2.5 11h2.7v9h5.1v-5.8h3.4V20h5.1v-9h2.7L12 3z"/>
+
+        <button onclick="cerrarSesion()" class="boton-inicio" style="border:none; cursor:pointer; background:#ad1457;">
+    Cerrar sesión
+</button>
+
+<script>
+function cerrarSesion() {
+    localStorage.removeItem("usuarioActivo");
+    window.location.href = "login.html"; // Redirige al login
+}
+</script>
+
+    </svg>
+    <span>Volver al inicio</span>
+</a>
+
+<h1>Mi Perfil</h1>
+
+<div id="contenedor"></div>
+
+<script>
+    // Datos de ejemplo del usuario (puedes reemplazar esto por una llamada a tu API o localStorage)
+    const usuario = {
+        nombre: "Maria Concepcion Esteven Almeyda",
+        usuario: "@mari_estev",
+        correo: "estevenmconcepcion@gmail.com",
+        rol: "Estudiante",
+        fechaRegistro: "12 de noviembre 2026",
+        foto: "fotos/myAvatar.png",
+        progreso: {
+            porcentaje: 78,
+            leccionesCompletadas: 1,
+            totalLecciones: 50,
+            experiencia: 100,
+            nivel: 12,
+            rachaDias: 1,
+            ultimaActividad: "Hoy a las 9:09 AM",
+            cursoActual: "Desarrollo Web"
+        }
+    };
+
+    function renderizarPerfil(datos) {
+        const contenedor = document.getElementById("contenedor");
+
+        contenedor.innerHTML = `
+            <div class="perfil-card">
+                <div class="foto-perfil-container">
+                    <img class="foto-perfil" src="${datos.foto}" alt="Foto de perfil de ${datos.nombre}">
+                </div>
+
+                <h2>${datos.nombre}</h2>
+
+                <div class="datos-perfil">
+                    <p><strong>Usuario:</strong> ${datos.usuario}</p>
+                    <p><strong>Correo electrónico:</strong> ${datos.correo}</p>
+                    <p><strong>Nivel de cuenta:</strong> ${datos.rol}</p>
+                    <p><strong>Miembro desde:</strong> ${datos.fechaRegistro}</p>
+                </div>
+
+                <h3 class="titulo-progreso">Resumen de progreso</h3>
+
+                <div class="estadisticas">
+                    <div class="estadistica estadistica--porcentaje">
+                        <span class="estadistica-label">Completado</span>
+                        <span class="estadistica-valor">${datos.progreso.porcentaje}%</span>
+                        <span class="estadistica-detalle">${datos.progreso.leccionesCompletadas} de ${datos.progreso.totalLecciones} lecciones</span>
+                    </div>
+
+                    <div class="estadistica estadistica--experiencia">
+                        <span class="estadistica-label">Experiencia</span>
+                        <span class="estadistica-valor">${datos.progreso.experiencia}</span>
+                        <span class="estadistica-detalle">XP (Nivel ${datos.progreso.nivel})</span>
+                    </div>
+
+                    <div class="estadistica estadistica--racha">
+                        <span class="estadistica-label">Racha actual</span>
+                        <span class="estadistica-valor">${datos.progreso.rachaDias}</span>
+                        <span class="estadistica-detalle">días seguidos</span>
+                    </div>
+                </div>
+
+                <div class="detalles-progreso">
+                    <p><strong>Curso actual:</strong> ${datos.progreso.cursoActual}</p>
+                    <p><strong>Última actividad:</strong> ${datos.progreso.ultimaActividad}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // Ejecutar al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+        renderizarPerfil(usuario);
+    });
+
+
+
+
+fetch("obtener_datos.php")
+    .then(response => response.json())
+    .then(data => {
+
+
+        console.log(data);
+
+
+        if (!data.success) {
+            alert(data.mensaje);
+            return;
+        }
+
+
+        const progreso = data.datos;
+
+
+        document.getElementById("contenedor").innerHTML = `
+            <div class="card">
+
+
+                <h2>${progreso.nombre}</h2>
+
+
+                <p><strong>Email:</strong> ${progreso.email}</p>
+                <p><strong>País:</strong> ${progreso.pais}</p>
+                <p><strong>Nivel:</strong> ${progreso.nivel}</p>
+
+
+                <hr>
+
+
+                <h3>Progreso</h3>
+
+
+                <p><strong>Porcentaje:</strong> ${progreso.porcentaje}%</p>
+                <p><strong>Experiencia:</strong> ${progreso.experiencia}</p>
+                <p><strong>Racha:</strong> ${progreso.racha}</p>
+                <p><strong>Curso:</strong> ${progreso.id_curso}</p>
+                <p><strong>Fecha:</strong> ${progreso.fecha_registro}</p>
+
+
+            </div>
+        `;
+    })
+    .catch(error => console.error(error));
+
+       
+</script>
+</body>
+</html>

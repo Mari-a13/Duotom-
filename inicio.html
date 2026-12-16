@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa María Atarasquillo</title>
+    <div class="pagina">
+  <a class="boton-inicio" href="index.html">⬅ Regresar a inicio</a>
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background: linear-gradient(135deg, #6a1b9a, #ad1457);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Encabezado / Portada */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #f3e5f5 0%, #fdf6f9 100%);
+        }
+
+        header h1 {
+            font-size: 42px;
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 24px;
+            color: #ad1457;
+            margin-bottom: 8px;
+        }
+
+        header p.autor {
+            font-size: 16px;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .portada-img {
+            max-width: 850px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(106, 27, 154, 0.25);
+        }
+
+        /* Contenedor principal */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Tarjetas de acceso rápido */
+        .tarjetas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin: 30px 0 50px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(173, 20, 87, 0.2);
+        }
+
+        .card img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #6a1b9a;
+        }
+
+        /* Secciones de contenido */
+        section.seccion-info {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        section.seccion-info h2 {
+            color: #ad1457;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        section.seccion-info p {
+            color: #555;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        section.seccion-info img {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #6a1b9a;
+            color: white;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#lugares">Lugares para visitar</a></li>
+            <li><a href="#tradiciones">Tradiciones</a></li>
+            <li><a href="#vestimenta">Vestimenta</a></li>
+            <li><a href="#gastronomia">Gastronomía</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <h1>BIENVENIDO A NUESTRA PÁGINA</h1>
+        <h2>Descubre Santa María Atarasquillo</h2>
+        <p class="autor">Por: María Concepción Esteven Almeyda</p>
+        <img class="portada-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRplVDeq1g5pr-nPEiGpByVbEg20D543Cr9koKKZX6FmRDfTPJBysFyIDc&s=10" alt="Vista de Santa María Atarasquillo, Lerma">
+    </header>
+
+    
+
+        <!-- Secciones detalladas -->
+        <section id="lugares" class="seccion-info">
+            <h2>Lugares para Visitar</h2>
+            <p>Conoce los sitios emblemáticos, iglesias y paisajes de Santa María Atarasquillo.</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRViltzgh_6B6wxfgcn7Cgc7SWU8Fxm7VT-2s6IpAMxEQ&s" alt="Ubicación">
+        </section>
+
+        <section id="tradiciones" class="seccion-info">
+            <h2>Tradiciones</h2>
+            <p>Estas son las bellas tradiciones de Atarasquillo.</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuZsx1sgmIGXqx15Enr-Ds7m4jzdp0Lu_cxOjalBlZSQ&s=10" alt="Tradiciones">
+             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSebV_VOtbK67e3c9RS6fEMhtHaWi5YE-E-VvGc8F-W1Q&s=10" alt="Tradiciones">
+        </section>
+
+        <section id="vestimenta" class="seccion-info">
+            <h2>Vestimenta</h2>
+            <p>Vestimenta que se usa en nuestra comunidad en nuestras tradiciones.</p>
+            <img src="https://www.cuestiondepolemica.com/site/wp-content/uploads/2024/01/IMG-20240108-WA0004.jpg" alt="vestimenta">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfZmY2kQJ91dXMkETspTZRJLXl8E8_pVxUsUNNBH_ihg&s=10" alt="Vestimenta">
+        </section>
+
+        <section id="gastronomia" class="seccion-info">
+            <h2>Gastronomía</h2>
+            <p>Variedad de recetas tradicionales.</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmQf18Kw-aYs0lz0G0c8YPxRW2IMnkVcCdlyJU2UXtxQ&s=10" alt="Pastas">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZeOiQPd8fuUeoYaXIYn8lpYY3MLE0A1iazAWsHY5tF2zl9Bh1T55R8MZoq1lul5OW-JX3y1EIPDleG-rd2aydtVpdU4yg-zKLXhCusb3r2MhWkkqUr0lng_JjWiYYaHgMFmxJu-f2LgJ1/s1600/NNNN.jpg" alt="Pastas">
+
+        </section>
+
+    <footer>
+        <p>Santa María Atarasquillo, Lerma — Proyecto Web</p>
+    </footer>
+
+</body>
+</html>

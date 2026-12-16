@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendiendo...</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+    /* Estilo para marcar la tarjeta que el usuario selecciona */
+    .card {
+        cursor: pointer;
+        border: 4px solid transparent;
+        border-radius: 12px;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+    .card.seleccionada {
+        border-color: #ffd700; /* Borde dorado al seleccionar */
+        transform: scale(1.05);
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+</style>
+</head>
+<body>
+
+<div class="caja_vidas">
+    <div id="barra_corazones" style="display:inline-flex; gap:4px; font-size:1.2rem;">
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    </div>
+    <span id="contador_vidas">5</span>
+    <div class="caja_puntaje">
+        ⭐ <span id="puntaje">0</span>
+    </div>
+</div>
+<a class="boton-inicio" href="index.html">⬅ Regresar a inicio</a>
+<!-- LECCIÓN 1: GATO (mixtu) -->
+<section id="leccion1" style="background-color:#c69dce;color:white;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el gato?</h1>
+
+    <div class="container">
+        <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUGdSD0VWm92J9T2gotWf8ZIj95lJ01HKEmmP53g-07A&s=10">
+            <h3>mixtu</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio1()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsAkDP86FQPDXY24GVjFum-zY0JaC6wn2dHpu_Sh85LQ&s=10" alt="naranja">
+            <div class="contenido">
+                <h3>oñu</h3>
+            </div>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG3V5TF4QWEUyrX9sWOk229h7sCzxNN8QoyrJ4XccNFw&s=10">
+            <div class="contenido"></div>
+            <h3>hñahñu</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(1)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(1)">SALTAR</button>
+    </div>
+</section>
+
+<!-- LECCIÓN 2: BURRO (juiji) -->
+<section id="leccion2" style="background-color:#955f9e; color:white; display:none;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el burro?</h1>
+
+    <div class="container">
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvu7Zwoq98HB1X_dkN3Ck0RJJURWLOL3d7iByz7oBAzg&s=10">
+            <h3>fani</h3>
+        </div>
+         <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio1()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6C1IXz5Q-DYF07L4hBaN9hlTXohSYi6HQW3f6Lg5vHw&s=10">
+            <h3>juiji</h3>
+        </div>
+     <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfRZL2I8n-L94D7vWF6GALdFcSD58Pf7EmOT2x7ZPrVw&s=10">
+            <h3>doro</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(2)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(2)">SALTAR</button>
+    </div>
+</section>
+
+<!-- LECCIÓN 3: PATO (badu) -->
+<section id="leccion3" style="background-color:#8c5896; color:white; display:none;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el pato?</h1>
+
+    <div class="container">
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio1()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRImXWdEa9imRe3zuZWX_hsuVDhr7cri-fiU9BnsbviMw&s=10">
+            <h3>nttzju kjua</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR28tCI_t62RTad_RY2fHgDl8316c8KcWT7war0Kjib3Q&s=10">
+            <h3>deti</h3>
+        </div>
+        <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZiyhZ3NnUxZsafJrWMmu6MV6cmNzsLzyWnOjUn7LVjA&s=10">
+            <h3>badu</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(3)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(3)">SALTAR</button>
+    </div>
+</section>
+
+<!-- LECCIÓN 4: PERRO (ts'oi) -->
+<section id="leccion4" style="background-color:#6d4a74; color:white; display:none;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el perro?</h1>
+
+    <div class="container">
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUGdSD0VWm92J9T2gotWf8ZIj95lJ01HKEmmP53g-07A&s=10">
+            <h3>mixtu</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsAkDP86FQPDXY24GVjFum-zY0JaC6wn2dHpu_Sh85LQ&s=10" alt="naranja">
+            <div class="contenido">
+                <h3>oñu</h3>
+            </div>
+        </div>
+        <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio4()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5K9bMLje8lyz6Kpk97MzwOZrh5PAlLXkZoj4-Q8DWKg&s=10">
+            <div class="contenido"></div>
+            <h3>ts'oi</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(4)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(4)">SALTAR</button>
+    </div>
+</section>
+
+<!-- LECCIÓN 5: CABALLO (fani) -->
+<section id="leccion5" style="background-color:#5c3a63; color:white; display:none;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el caballo?</h1>
+
+    <div class="container">
+        <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvu7Zwoq98HB1X_dkN3Ck0RJJURWLOL3d7iByz7oBAzg&s=10">
+            <h3>fani</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfRZL2I8n-L94D7vWF6GALdFcSD58Pf7EmOT2x7ZPrVw&s=10">
+            <h3>doro</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5K9bMLje8lyz6Kpk97MzwOZrh5PAlLXkZoj4-Q8DWKg&s=10">
+            <h3>ts'oi</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(5)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(5)">SALTAR</button>
+    </div>
+</section>
+
+<!-- LECCIÓN 6: OVEJA (deti) -->
+<section id="leccion6" style="background-color:#4a2d50; color:white; display:none;">
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es la oveja?</h1>
+
+    <div class="container">
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio2()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZiyhZ3NnUxZsafJrWMmu6MV6cmNzsLzyWnOjUn7LVjA&s=10">
+            <h3>badu</h3>
+        </div>
+        <div class="card" data-correcta="true" onclick="seleccionarTarjeta(this); reproducirAudio3()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR28tCI_t62RTad_RY2fHgDl8316c8KcWT7war0Kjib3Q&s=10">
+            <h3>deti</h3>
+        </div>
+        <div class="card" onclick="seleccionarTarjeta(this); reproducirAudio1()">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvu7Zwoq98HB1X_dkN3Ck0RJJURWLOL3d7iByz7oBAzg&s=10">
+            <h3>fani</h3>
+        </div>
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="comprobarRespuesta(6)">COMPROBAR</button>
+        <button class="saltar" onclick="siguienteLeccion(6)">SALTAR</button>
+    </div>
+</section>
+
+<audio id="audio2" src="audio/Gato.ogg"></audio>
+<audio id="audio1" src="audio/Burro.ogg"></audio>
+<audio id="audio3" src="audio/Pato.ogg"></audio>
+<audio id="audio4" src="audio/Perro.ogg"></audio>
+
+<script>
+    // Variables globales de estado
+    let vidas = 5;
+    let puntaje = 0;
+    let tarjetaSeleccionada = null;
+    const totalLecciones = 6;
+
+    // 1. Marcar la tarjeta al hacer clic
+    function seleccionarTarjeta(elemento) {
+        // Quitar la selección de las demás tarjetas de esa misma lección
+        const contenedor = elemento.parentElement;
+        const tarjetas = contenedor.querySelectorAll('.card');
+        tarjetas.forEach(card => card.classList.remove('seleccionada'));
+
+        // Marcar la tarjeta actual
+        elemento.classList.add('seleccionada');
+        tarjetaSeleccionada = elemento;
+    }
+
+    // 2. Validar si la tarjeta seleccionada es la correcta
+    function comprobarRespuesta(leccionActual) {
+        if (!tarjetaSeleccionada) {
+            alert("⚠️ Por favor, selecciona una opción antes de comprobar.");
+            return;
+        }
+
+        const esCorrecta = tarjetaSeleccionada.getAttribute("data-correcta") === "true";
+
+        if (esCorrecta) {
+            puntaje += 10;
+            document.getElementById("puntaje").textContent = puntaje;
+            alert("✅ ¡Correcto! +10 puntos");
+            siguienteLeccion(leccionActual);
+        } else {
+            vidas--;
+            actualizarVidasUI();
+            if (vidas <= 0) {
+                alert("💔 ¡Te quedaste sin vidas! Inténtalo de nuevo.");
+                location.reload(); // Reinicia el juego
+            } else {
+                alert("❌ Respuesta incorrecta. Pierdes una vida, intenta otra vez.");
+            }
+        }
+    }
+
+    // 3. Avanzar a la siguiente lección o finalizar
+    function siguienteLeccion(leccionActual) {
+        tarjetaSeleccionada = null; // Reiniciar selección para la siguiente pantalla
+        document.getElementById("leccion" + leccionActual).style.display = "none";
+
+        if (leccionActual < totalLecciones) {
+            document.getElementById("leccion" + (leccionActual + 1)).style.display = "block";
+        } else {
+            mostrarFinal(); // Llama a tu función PHP al terminar la lección 6
+        }
+    }
+
+    // 4. Actualizar corazones en pantalla
+    function actualizarVidasUI() {
+        document.getElementById("contador_vidas").textContent = vidas;
+        const barra = document.getElementById("barra_corazones");
+        barra.innerHTML = "";
+        for (let i = 0; i < vidas; i++) {
+            barra.innerHTML += "<span>❤️</span>";
+        }
+    }
+
+    // 5. Enviar puntaje final a PHP
+    function mostrarFinal() {
+        fetch("actualizar_progreso.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                experienciaGanada: puntaje
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(
+                    "🎉 ¡Felicidades!\n\n" +
+                    "Ganaste " + puntaje + " puntos.\n" +
+                    "Tu progreso ha sido actualizado."
+                );
+                window.location.href = "index.html";
+            } else {
+                alert("Error: " + data.mensaje);
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            alert("🎉 ¡Terminaste con " + puntaje + " puntos! (Nota: no se pudo conectar con actualizar_progreso.php)");
+        });
+    }
+
+    // Funciones de audio
+    function reproducirAudio1() {
+        const audio = document.getElementById("audio1");
+        audio.currentTime = 0;
+        audio.play();
+    }
+    function reproducirAudio2() {
+        const audio = document.getElementById("audio2");
+        audio.currentTime = 0;
+        audio.play();
+    }
+    function reproducirAudio3() {
+        const audio = document.getElementById("audio3");
+        audio.currentTime = 0;
+        audio.play();
+    }
+</script>
+
+</body>
+</html>

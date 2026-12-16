@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos</title>
+
+    <link rel="stylesheet" href="estil.css">
+
+    <style>
+        /* Fondo morado en toda la pantalla */
+        html, body {
+            background-color: #c69dce;
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        section {
+            background-color: #c69dce;
+            color: white;
+            padding: 30px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 6px rgba(74, 20, 140, 0.25);
+        }
+
+        /* Estilo bonito para el botón */
+        .boton-inicio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #8e24aa, #e91e63);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(74, 20, 140, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            margin-bottom: 15px;
+        }
+
+        .boton-inicio:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(74, 20, 140, 0.5);
+            filter: brightness(1.08);
+        }
+
+        .boton-inicio:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <section>
+        <a class="boton-inicio" href="index.html">⬅ Regresar a inicio</a>
+        
+        <h1>JUEGOS</h1>
+
+        <div class="container">
+            <div class="card" onclick="seleccionarTarjeta(this); location.href='memorama.html';">
+                <img src="fotos/memorama.png" alt="Memorama">
+                <h3>Memorama</h3>
+            </div>
+
+            <div class="card" onclick="seleccionarTarjeta(this); location.href='saltar.html';">
+                <img src="fotos/saltar.png" alt="Saltar">
+                <h3>Salto</h3>
+            </div>
+
+            <div class="card" onclick="seleccionarTarjeta(this); location.href='completar.html';">
+                <img src="fotos/completar.png" alt="Completar">
+                <h3>Completar</h3>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
